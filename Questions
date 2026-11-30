@@ -1633,11 +1633,32 @@ What are your roles and responsibilties
 Consider PV is 90% consumed, what you will do
 How you will cordon and drain node
 
+Question:
+---------------
+Mainly its Prodcution application support role 
 
 
 
+------------------------CodeVyasa(First Round)-----------------------
+================================================================
+Introduce yourself
+What if pod is in crashloopBackoff, how you will troublehsoot and resolve
+Do you know Transit Gateway?  (no)
+Do you know Public and private subnets on aws
+what is the difference between Security group and NACL
+Do you know NAT gateway?
+Do you know Terraform?
+Consider there is no issue on terraform plan but when applying you will get an error saying the resource already exist, how you will debug and resolve
+Where do you store Statefile
+Consider client needs to deploy an app and they have given an docker registry image and what you to reduce the size of that image?
+	what are the best practices you will follow to reduce the image size
+Consider clinet want to create an CICD pipeline using you used CICD tool(Jenkins), with all security best practices, so what the best practices you will use for the pipeline
 
 
+Question:
+-----------------------------
+What are the roles and responsibilties here, i am going to create new infra/pipeline or maintaine exsring one
+-- its kind of mix role, mainly looking for Terraform, Ansible known, security best practices, AWS IAM and troubleshoot networking isssues day to day like on preme to cliud migrating issues (JD)
 
 
 
