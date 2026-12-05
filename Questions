@@ -1,15 +1,3 @@
-Intro
-
-"I'm Prabhu, a Lead Software Engineer at Persistent Systems with over 4 years of hands-on DevOps experience.
- My core focus has been CI/CD automation, container orchestration, and infrastructure as code — 
- I work extensively with Jenkins, Docker, Kubernetes, and OpenShift, and I automate infrastructure provisioning using Terraform and Ansible.
-Currently, on the IBM Cloud and Security project, I manage OpenShift cluster deployments end-to-end — from provisioning clusters and deploying Kubernetes manifests, to setting up Jenkins pipelines, integrating JFrog Artifactory for artifact and image management, and automating backups using AWS S3. 
-I've also worked with Red Hat DevSpaces for cloud-native development workflows.
-Before this, on IBM Netezza, I built Terraform automation for AWS infrastructure — EC2, VPC, IAM, RDS — and worked on CI/CD pipeline automation and container image promotion across registries.
-I'm looking to bring this experience into a role like this one at BNP Paribas, where I can apply my Kubernetes/OpenShift and Terraform background at enterprise scale in a regulated environment."
-
-
-
 How to find a exit status log of last run shell script (not vm commands - history)  - $?
 How to copy a file from one machine to another (scp cmd)     scp -i sshkey filepath user@hostanem:path-to-store
 How to upgrade particular version of an application in /opt folder (git 1.32) - 
@@ -200,7 +188,6 @@ helm repo update
 helm install my-ingress ingress-nginx/ingress-nginx \
   --namespace ingress-nginx \
   --create-namespace
-Use code with caution.
 This spins up the NGINX proxy pods and provision a public cloud IP address to capture external traffic.
 
 Step 2: Define and Apply Your Ingress Rules
@@ -234,13 +221,12 @@ spec:
             name: web-frontend-service
             port:
               number: 80
-Use code with caution.
 Apply the file to your cluster:
 bash
 kubectl apply -f my-routing.yaml
   
 How it routes traffic:
-• External requests hitting ://example.com are automatically directed to your internal backend microservice (api-service).
+• External requests hitting ://example.com/api are automatically directed to your internal backend microservice (api-service).
 • All other traffic (://example.com) is funneled directly to your frontend microservice (web-frontend-service).
 
 			
@@ -317,7 +303,6 @@ git rebase origin/main
 • Stage and continue: Mark the files as resolved and continue or commit the merge:bash
 git add <resolved-file>
 git rebase --continue
-Use code with caution.
 
 Step 3: Address Build and Dependency Conflicts
 If the conflict involves package versions, runtime environments, or build scripts:
@@ -389,7 +374,7 @@ Is it Enabled by Default?
 Would you like to know how to change this 
 	
 
-Let say you have 200 EC2 machine and if you want to connect with that with .pem file how you will deploy that .pem file, will you deploy that file for whole 200 server
+Lets say you have 200 EC2 machine and if you want to connect with that with .pem file how you will deploy that .pem file, will you deploy that file for whole 200 server
 How do you manage terraform manifest, (not where you execute, not where you store, i guess where you configure it to automate(git) )
 If we want to upgrade the provider to a different version, the statefile won't allow right, so how do you upgrade on the command line
 
@@ -1659,6 +1644,103 @@ Question:
 -----------------------------
 What are the roles and responsibilties here, i am going to create new infra/pipeline or maintaine exsring one
 -- its kind of mix role, mainly looking for Terraform, Ansible known, security best practices, AWS IAM and troubleshoot networking isssues day to day like on preme to cliud migrating issues (JD)
+
+
+
+
+BNP Paribas
+---------------------
+Introduce yourself
+Walk me through Kubernetes architecture
+Have you worked on the onpremise setups
+Have you workd on ansible python for scritpting handson
+what kind of automation tools used
+Rate yourself of top three devops tools
+have you worked on monitoring tools
+Which inciddnt management tool you have used
+Have you worked on Disaster Recovery?
+ 
+Jira
+Thaneos grafana
+Githu Github Action Github Issues
+
+
+Knot Solutions
+==================================
+Introuduce yourself
+how you will manage security
+what is owasp
+waht is sca
+what is sonqqube
+what is trivy
+whats the difference between SAST and DAST
+Whay we need to do vulnerability scanning
+What is vernebility mean
+What is risk
+What is issue
+why owasp, jacoco, sonarqube?
+How cluster saclling happens
+what is autoscaling
+What is Agile methodology
+Explain diff bw agile and Devops?
+
+how you will install those you will use
+how you will secure your jenkins
+how you ensure security
+expain cluster orchitetcure
+diff gitlab and github
+diff jenkins and ansible
+write deployment yaml file and install nginx
+what is hpa
+how you will create hap using command 
+how you will see pods
+how you will apply deployment yaml
+
+apiversion apps/v1
+kind Deployment
+metadata:
+  name: test-deployment
+  label:
+    name: nginx-tets
+spec:
+  replicas : 3
+  selectors:
+    matchLabels:
+       name: test-deployment
+tem
+
+
+oc get pods
+kubectl get pods -n namespace
+
+kubect exec- it podname bash/sh
+
+kubect apply -f deployment.yaml -n 
+
+
+master
+
+worker 
+
+--------------------------------Mphasis----------------
+=================================================================
+Introduce yourself
+Consider users are getting an 502 error but app is health is fine, how do you debug and from where you will debug
+On CICD Deployment succeded but users are still seeing old app
+Consider app is hosted on private subnet and unable to access external things from that, how you will debug
+In CI Pipeline, it is taking more time to build, how you will debug that delay
+Consider in Github 2 deverloper are working and pushed a changes, 1 is success and other got a conflict, how you will resolve that
+In github, unknowingly a devloper pushed a secrete, what you will do that time
+
+Why you're looking for a change?
+
+
+
+
+
+
+
+
 
 
 
