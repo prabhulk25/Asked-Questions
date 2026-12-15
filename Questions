@@ -1735,7 +1735,173 @@ In github, unknowingly a devloper pushed a secrete, what you will do that time
 Why you're looking for a change?
 
 
+---------------------------------Fidelis-AI Interview(Openshift Administrator)-----------------------
+==============================================================================================================
+Explain the roles and responsibilities you're doing as a openshift administrator 
+How you will make use of a resource utilization while designing and openshift cluster
+How you will install and upgrade openshift cluster
+How you will handle security on opneshift cluster, what are the best practices and what are the challenges you encountered
+	What are the tools you will make use of security
+How you will monitor Openshift clsuter, which tools you have used and how you setuped and what are the challenges you encountered
+	As you mentioned Prometheus and Grafana, how you will actually consigure
+	As you mentioned Promotheues, how exactly you will configure data soruce, how you will scrap the data
+Explain the challenges you came accorss while working with openshift cluster and how you debuuged, resolved and which tools you have used
+Explain the CIS or DB you used with openshift cluster
+Explain how you used Jfrog Artifactory, how you will configure it with openshift cluster, what are the challenges you encountered
+What is RBAC and Networkpolicies, how you will use in openshift cluster
 
+------result------
+68%
+
+
+---------------------------------Brillio(First Round)--------------------------------------------------------------------------------
+================================================================================
+Introduce yourself
+You worked with terraform, so consider, I want to creat an Glue Job from Terraform, create roles, ACL and provide it to created job, how you will creat?
+	No,In order to create a Glue job you will use s3 service right, how you will establish connection to that from terraform, how you will create and assign appropriate role to that
+	How about accessing the aws service from terraform
+How you will access AWS resource from Terraform
+How you will create an Infra for multiple environments by keeping single files/configs
+For Monitoring, on AWS cloud watch, how you will configure that to monitor your resource and get an alert
+	What if multiple teamates are there, how you they will recive the notification
+	What are the notification methods you will use
+How you will manage cost optimization on aws resources 
+What are the best practices you will consider before you desiging an CICD pipeline
+	You mentioned security, what are the secuity best practices you should follow while desining pipeline
+	how you will configure your coverage and where do you configure it
+	How do to abort/stop peiline if quality gate was not passed, what exactly you will configure to abort/stop
+What are the Security best practices you will follow in general
+Consider user are accessing an application with url, and not able to access with that, how you will debug that and from where you will start
+
+
+--------------------------Fidelis-First Round (Openshift Admin)-----------------
+================================================================================
+Introduce yourself
+Will you manage whole infra management Setup, Upgrade alone?
+How you will do a upgrade of a Openshift environment
+	- Consider you want to upgrade your infra from 1.34 to 1.36 how you will do that
+How you will setup Openshift Infra
+
+
+
+---------------------------------Brillio(2nd Round)-----------------------------
+================================================================================
+Let me inroduce about myself and also explain you the requirement 
+Introduce yourself
+What are the DB's you worked with
+Consider If pod is in crashloopbackoff, what would be the reason and how you will troubleshoot
+
+How you will make use of AI in your work
+How you will use AI and make use of it over work?
+
+
+---------------------Esaysofy- first-round---------------------
+====================================================================
+Introduce yourself and your experience
+Where is your code hosted?
+How authentication happens on aws  - AWS acess keya and secretes
+How branching strategy you will use?
+Consider, as you mentioned, main branch for prod code, dev branch for development and feature branch for fix
+	- What if pr raised from feature branch and after that dev branch raise with pulling new changes, 
+	- Consider, you have an critical bug you need to fix without going all changes like, dev, again main, how you will handle and which aproach you will use   - hotfix/cherry-pick
+	- Why cherrypick, you could use new branch PR and commit it?
+You worked on Terraform, what are lifecycle policies and what are terraform commands i.e init etc
+Consider you have ran Terraform plan and saved the plan and after sometime someone applied something on the same infra and you are trying to apply your last saved plan, now what happenes
+You have worked on prometheus and Grafan right, could you please explain why we use each 
+How you will reduce size of docker image  
+How you will handle secretes on your pipeline
+What are the security checks you will do on your CICD
+How you will setup jenkins 
+Consider Pod is in crashLoopBackoff, what could be the reason and how you will debug
+Consider application went down, users are not able to access, then how you will debug 
+Explain the architeture of Kubernetes
+How scaling happens i.e vertical Horizontal
+Why we need scaling
+How scaling workes
+When scaling new node, what are the things you will consider/moniotot and decide to scale new node
+Consider, you mentioend max number nodes are completely exahasted/almost full but you dont have number to scale new node, in that case what happenes to your application and what you will do in that situation
+WHat is Load Balancer
+What are the types of Load Balancers and which you used 
+What are services in Kubernetes
+Have you worked on ansible, you have created playbooks? why we use?
+How you will achieve idempotency 
+What are the Ticking tool you will use
+There is internal AWS native tool right, what cant you use that? In Jira we have Jira Board, on aws also something should be there right?
+There is a outage happpned on AWS, do you remeber, I am not sure last year or last to last year
+
+
+
+
+
+-------------------------nCircle Tech------------------------------
+===================================================================
+Could you please explain yourself
+How your Deployment going and How you will ensure there is no prod changes without approval  - Quality gate
+Will you Package your app with Helm or you will use direct manifest such as services, deployment etc
+How you will handle secrets on Pipelines
+	You will directly use secretes plugin on pipeline ?
+How branching strategy you will use
+You setup jenkins from Scratch or someone else had done it   - had done that
+Could you please Explain how you have done that?
+How you will choose Monitoring Tools and why
+.
+.
+
+(few more questions)
+.
+.
+
+Share your screen and Write a Dockerfile
+	FROM python:3.12-slim
+	ARG APP 
+	ENV PATH: /pp
+	ENV APP=
+	WORKDIR /opt/dev
+	COPY requirement.txt .
+	RUN pip install -r requirement.txt
+	COPY . .
+	RUN 
+	ENTRY [python]
+	CMD [app.py]
+	
+		- What is ARG and ENV, whats the diff bw them - ARG is just for information purpose we will define some version details(Wrong) and ENV is for defining a variable which we could use somehwhere over Dockerfile
+				- (Ans) ARG can be used to pass different values or tags and use that arg to base image, we could define them as firstline, there is no rule do define only start with FROM
+		- Whats the differece between CMD and ENTRYPOINT
+		How do we reduce the image size?
+		
+Could you please write Terrafrom resource block to create any resource ec2 or s3 
+	resource aws_instance "dev-ec2{
+	ami: $aws_instaxe.id.ami
+	instance_type= 
+
+	key
+
+	}
+	data 
+	
+	- How you will use existing VPC created on your infra?
+	- You could make use of data block right?, you can define data block and refer that with variable on your resource block
+	- How you will manage state file 
+	- How you will create multiple env with same code
+	
+
+
+---------------------------------Brillio(3rd Round)-----------------------------
+================================================================================
+Introduce yourself, explain the day to day work you're doing, what sort of business issues your application solve and what are the business requirement you have solved
+Have you worked on Application Deployement or only Infrastructure Deployment?
+What are the DB you worked with?
+What is difference between Glue and Lambda? 
+Have you worked on AWS?, Explian the services you have worked with?
+Explain How you choose Infrastructure as a Code tool you will choose and why?
+Have you worked with EMR, kinesis, Glue, etc(DB related services)
+Consider I have an Application DataBase and one of the Teammate deleted it, how do you identify who deleted it and troubleshoot it?   - AWS cloud watch and Cloud trail
+Consider, there is a Teams role,which has higher permission, assigned to multiple users and one of the user deleted a DB, now on the logs you can see deleted user only role right? then how do you identify, which particular user deleted it?  - even though role showing, but somewhere we could see user details by seeing the users arn etc (Wrong)
+		- (Ans) There is a service call userdata, from there you could able to view particular data
+Consider there are 2 clinets from different org, they are having AWS account, now they want to establish a connection between them, ininorder to write a data from one clinet to another clinet service, how you will establish connection ? Honestly i dint get a chance to do that but may be there are 2 approaches, VPC peering and using service account with appropriate roles and plocies assigned and with OIDC connection establishment
+	To specific to same question, could you please elaborate more on that, how you will do that? for VPC Peering, we need to rause a and Peering request from one VPC and on other we could accept, and for service account we need to define/assign required roles and policies and use, for OIDC we need to create/register OIDC app with details and use (might be wrong)
+	When to use those ?
+	
 
 
 
