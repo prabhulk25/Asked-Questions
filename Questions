@@ -1898,14 +1898,218 @@ Have you worked with EMR, kinesis, Glue, etc(DB related services)
 Consider I have an Application DataBase and one of the Teammate deleted it, how do you identify who deleted it and troubleshoot it?   - AWS cloud watch and Cloud trail
 Consider, there is a Teams role,which has higher permission, assigned to multiple users and one of the user deleted a DB, now on the logs you can see deleted user only role right? then how do you identify, which particular user deleted it?  - even though role showing, but somewhere we could see user details by seeing the users arn etc (Wrong)
 		- (Ans) There is a service call userdata, from there you could able to view particular data
-Consider there are 2 clinets from different org, they are having AWS account, now they want to establish a connection between them, ininorder to write a data from one clinet to another clinet service, how you will establish connection ? Honestly i dint get a chance to do that but may be there are 2 approaches, VPC peering and using service account with appropriate roles and plocies assigned and with OIDC connection establishment
+Consider there are 2 clients from different org, they are having AWS account, now they want to establish a connection between them, ininorder to write a data from one clinet to another clinet service, how you will establish connection ? Honestly i dint get a chance to do that but may be there are 2 approaches, VPC peering and using service account with appropriate roles and plocies assigned and with OIDC connection establishment
 	To specific to same question, could you please elaborate more on that, how you will do that? for VPC Peering, we need to rause a and Peering request from one VPC and on other we could accept, and for service account we need to define/assign required roles and policies and use, for OIDC we need to create/register OIDC app with details and use (might be wrong)
 	When to use those ?
 	
 
 
+----------------------------NTTData (Openshift)------------------------------------
+===================================================================================
+Introduce yourself and explain the things that you worked on
+What all the operators you used other on openshift cluster operators
+What are the components of sericemesh operator
+What are the pre-requsisits to install servicemesh operator
+Suppose Node is in reboot state, how you will troubleshoot
+There is no logs and events in that case?
+How you will login to node
+Tell me the command to take a ssh to node
+Where you will get a ssh key
+if lets say 10 nodes are there and multiple teammates are having an keys, then How you will manage ssh keys
+How you will login into node if state is in Ready other than SSH
+WHich CSI you used - OVS
+	I am asking CSI not CNI
+Have you worked on ACS  - No
+Have you worked on ACM  - No
+Whata are the services on kubernetes
+Consider you have application you supposed to choose cluster IP and Load Balancer, which you will choose?
+	You create service that create routes and then you're able to access app outdside right? How come you are saying not able to access app outside cluster? - Mentioned about cluster IP not ROutes able to acess
+
+-----------------
+Do you have any questions- No
+	
+	
+-----------------------------UpperThrust----------------------------------------
+================================================================================
+Introuduce
+Have you worked on nginx
+Which webserver you have used?
+How you will host webserver
+Could you please share your screen and write a Dockerfile for nginx-tets
+You are writinga nginx dockerfile and how you're using a python and app.py in Entrypoint and CMD and what about requirement.txt will that work?
+Open the url https://killercoda.com/playgrounds/scenario/ubuntu and install any webserver and host an simple app with index.html file
+	its on /var/www/nginx...
+	Try to acess app with 80 port
+	why you're getting an 403 forbidden error, why we were getting whats the issue
+	What is 402, 502, 404, 401 error.?
+	Whts the diff between 4xx and 5xx errors
+What is the diff between http and https
+	what it will use https
+Have you used any vulnerablity tools, sonarqube, kit...
+Have you used any LB on aws
+Whats the difference between Application LB and Application Gateway
+Whats the difference between Application LB and Netwoork LB
+Consider I have an app which is hosted on private subnet, how you wll make app access outside?
+What if user want to access with direct hostname/ip, how you will do that?
+How do you check cpu isage
+	what is that load average
+	what is the Nice value 
+
+	
+-----------------------------------Ncircle Tech Client Interview(Siemens)--------------------------------------------	
+======================================================================================================================
+Introduce yourself
+Explain Your current project and day to day work
+Have you created OCP clusters
+Have you worked on Terraform and ansible?
+What is the difference between Terraform and Ansible
+How you will create infra using Terraform
+Have you worked on AWS?
+What is Cloudwatch
+What is the difference between IAM Role and IAM Policy
+Have you configured DB backup and disaster recovery in your infra
+What is the mechanism of that tool actually
+
+How you will manage High availability of an Application
+How do you design CICD Pipeline, to save long running time and save storage
+Could you please explain the scenario where you could use parallel block
+how do you manage secretes in pipeline
+Consider you have completed Deployment and deployment sucessfull but users are getting 503 error, what is first action and how you will debug and restore that
+	You have alredy aware that issue started with Deployment only, why dont you start debugging from their?
+Consider our Deployment is done but Pod is in Pending state, what are the possible reason the be in that state
+What if all node resources are exhausted, will node not be scaled if autoscaling configured?
+
+What is the taint and toleration and difference between affinity
+Consider I have a S3 bucket and EC2 instance, how do you establish connection between them, which is best way you use
+For what you attache that role?
+Cant you use default user profile for EC2
+	Do you know that?
+Expalain the request flow from internet to Pod
+Explain the architecture of Kubernetes
+Explain the flow of the request whenver we apply any manifest file, how request traverse
+Design an High level arch of the clister, where 2 frontend 2 backend and 1 db with high availability and load balancing
+Explain the Network Architetcure that you will design from user accessing app to pod which app is running, what all things you incorporate and use
+consider one of the pod is failued with OOM and it is consuming more memory as normal, how do you debug and identify and discuss with developer
+	How do you prove that
+	pod logs and events wont show you the memory and process usage right
+	what is the command to check that on your node and how do you find the more memeory usage pod on system -> ps aux --sort=-memory% | tail -1
+You mentioned you worked on Terraform and ansible right
+Whats the difference between them?
+How you will create resouces from terraform
+What is remote state
+What if i have deleted a instance manually, what happens on terraform
+Could you please share your screen and creaate EC2 instance 
+		resource aws_instance "dev"{
+		ami=
+		instance_type=
+
+		var.
+		subnet
+		key
+		}
+
+		data
+
+Explain the difference between count and for?
+count [3] - 1,
+for (3) 
+What is the command to check disk space
+what is the command to check the memeory usage
+what is the command to check cpu usage
+What is the command to check the all open ports - i mentioned iostat lntp but it is ss -lntp
 
 
+
+
+
+
+
+
+
+
+
+-------------------------------------------------Most Valued Concepts------------------------------=
+===============================================================================================
+"We have two different organizations using AWS. One organization's application needs to write data into the other organization's AWS environment. How would you implement it?"
+
+You can answer:
+First, I would understand whether the requirement is direct AWS resource access or application-to-application communication.
+
+If it's AWS resource access, I would implement cross-account IAM roles using AWS STS AssumeRole. The destination account would configure a trust policy and grant only the required permissions.
+
+If it's application-to-application communication, I would prefer exposing a secured API using API Gateway and Lambda. The source application would send data through HTTPS, and the destination application would validate and store it in its database.
+
+If private connectivity is required, I would evaluate VPC Peering, Transit Gateway or PrivateLink depending on the architecture.
+
+I would also implement least-privilege access, encryption and monitoring.
+
+One important distinction to remember:
+IAM = Who can access what?
+
+VPC connectivity = How can they communicate?
+
+API = How do applications exchange data?
+
+-----------------------
+
+If multiple users have DB admin permissions through a common group, and one of those users deletes the actual database, can AWS CloudTrail identify exactly which user deleted it?
+
+Yes, absolutely. Provided the deletion was performed through an AWS API action recorded by CloudTrail.
+Example scenario
+- AWS account has an RDS database called Production-DB.
+- IAM group: DB-Admin.
+- Users: John, David and Mike.
+- All three have permission to delete the RDS database.
+Suppose David deletes Production-DB.
+How do you identify David?
+Go to:
+1. AWS Console → CloudTrail.
+2. Event history.
+3. Filter Event name: DeleteDBInstance.
+4. Find the event for Production-DB.
+5. Open the event details.
+You should see information similar to this:
+CloudTrail event
+Database deletion
+
+Field	Example
+Event name	DeleteDBInstance
+DB identifier	Production-DB
+User identity	David
+IAM role	DB-Admin-Role
+Source IP	10.10.1.20
+Event time	10:30 AM
+AWS service	RDS
+The event identifies the principal that initiated the deletion.
+
+Important concept: Group permission vs individual identity
+Even though John, David and Mike have the same permissions through a group, CloudTrail records the identity that actually made the API request.
+
+It doesn't simply say that the DB-Admin group deleted the database.
+
+If David assumes an IAM role, CloudTrail records the assumed-role identity and session details. You can investigate the originating IAM user or federated identity using the session issuer and related STS events.
+Interview-ready answer
+"If multiple users have database deletion permissions through a common IAM group, I can use AWS CloudTrail to identify who actually initiated the deletion. I would filter the DeleteDBInstance event and examine the userIdentity, eventTime, requestParameters and sourceIPAddress fields. This helps identify the responsible IAM principal, even when multiple users share the same permissions."
+--------------------------
+
+- ClusterIP = Internal communication.
+- NodePort = Access through node IP and port.
+- LoadBalancer = External load balancer.
+- Ingress = HTTP/HTTPS routing to multiple services.
+
+4. Will Kubernetes Services allow access from outside the cluster?
+Yes! But it depends on which Service type you use.
+Service type	Inside cluster	Outside cluster
+ClusterIP	Yes	No, not by default
+NodePort	Yes	Yes, if network access is allowed
+LoadBalancer	Yes	Yes, if externally provisioned and reachable
+There is another important Kubernetes resource called Ingress.
+5. What is Ingress? How is it different from Service?
+Imagine you have three applications:
+- app.company.com
+- api.company.com
+- admin.company.com
+Instead of creating a separate external load balancer for every application, you can use an Ingress Controller to route requests based on hostname or URL path.
 
 
 
