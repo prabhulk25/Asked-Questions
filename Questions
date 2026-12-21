@@ -27,7 +27,10 @@ What is maven     -  build tools for java (other build tools - gradle ant,
 What difference build tools you used  - 
 What are different artifacts used  - 
 What is sonarqube and PMD and other code validation tools  - 
-
+			SonarQube and PMD are static code analysis tools that inspect source code without running it to catch bugs, 
+																											security flaws, 
+																											bad practices, and
+																											maintainability issues before deployment
 Have you worked with source code
 How to build an application and deploy (only docker not kubernetes)
 What are the stages
@@ -122,13 +125,22 @@ Where all aws logs will be stored?, lets's say if EC2 instance created and s3 cr
    Cloud Watch - System performace(CPU/memory), applications logs, setup alarms for system threshold
 Have you worked on Terraform
 If we want to create a Terraform modules, you know modules right?, what all things(attributes) needs to mention, in order to make that be reusable by other places
+		Think of a reusable Terraform module like a function: variables.tf declares the parameters, main.tf runs the logic, outputs.tf returns the results, and versions.tf states the minimum Terraform and provider versions it need
+			• versions.tf. Declares minimum required_version and required_providers constraints (>=), without adding a configured provider "aws" { region = ... } or backend block inside the child module.
+			• variables.tf. Defines every value a caller can pass in.
+			• main.tf. Defines the resources and internal locals expressions.
+			• outputs.tf. Exposes created IDs, ARNs, or endpoints so callers can chain them into other modules.
+			• README.md and examples/. Documents purpose, inputs, outputs, and a runnable caller snippet.
+	
 Have you worked on ansible?
-				Invenstory
-				Addhock command
-				Modules
-				Playbooks
-				Roles
-				vault
+				Invenstory   	: Defines the host machines (IPs, hostnames, groups, and host/group variables) where Ansible connects and configures software.
+				Addhock command :  Executes a single quick task directly from the CLI without writing a YAML file (great for checks, restarts, or copying one file) - 
+								  Ex: 	ansible web -i inventory.ini -m ansible.builtin.ping
+
+				Modules         : Ready-made, reusable units of work (like ansible.builtin.apt, ansible.builtin.copy, or ansible.builtin.service) that check the target first and change it only if needed (idempotent).
+				Playbooks       : YAML files that map host groups to an ordered list of tasks (calling modules) and handlers so you can repeat the full setup consistently.
+				Roles           : A standard folder layout (tasks/, handlers/, templates/, files/, vars/, defaults/) that packages related playbook logic so multiple playbooks and teams can reuse it—just like Terraform modules.
+				vault(ansible-valut)  : Encrypts sensitive data—such as passwords, API keys, or entire variable files—so you can safely commit them to Git and decrypt them at runtime with --ask-vault-pass or --vault-password-file.
 						
 Command :     devops ALL=(ALL:ALL) NOPASSWD:ALL
 Explaination: user host=(user:group) nopasword for any commands  - any user any group, any host can run anything without asking a password
@@ -143,7 +155,7 @@ AWS cloud formation
 		stack  - template to create resource (yaml/json)
 		stack set  - set of stacks can be reused for multiple regions
 		Exports   - output 
-How to see the logs of an particular activity, where all logs will be stored on aws   - cloud tral(api/transaction), cloud watch(app logs)
+How to see the logs of an particular activity, where all logs will be stored on aws   - cloud trail(api/transaction), cloud watch(app logs)
 On which cluster type you worked, is it Multi cloud infra or single cloud
 Have you worked on different clouds
 
@@ -1908,7 +1920,7 @@ Consider there are 2 clients from different org, they are having AWS account, no
 ===================================================================================
 Introduce yourself and explain the things that you worked on
 What all the operators you used other on openshift cluster operators
-What are the components of sericemesh operator
+What are the components of servicemesh operator
 What are the pre-requsisits to install servicemesh operator
 Suppose Node is in reboot state, how you will troubleshoot
 There is no logs and events in that case?
@@ -1924,6 +1936,9 @@ Have you worked on ACM  - No
 Whata are the services on kubernetes
 Consider you have application you supposed to choose cluster IP and Load Balancer, which you will choose?
 	You create service that create routes and then you're able to access app outdside right? How come you are saying not able to access app outside cluster? - Mentioned about cluster IP not ROutes able to acess
+What is PV ans PVS
+What is Storage classes
+Can PV be created without Storage class?
 
 -----------------
 Do you have any questions- No
@@ -2017,11 +2032,31 @@ What is the command to check disk space
 what is the command to check the memeory usage
 what is the command to check cpu usage
 What is the command to check the all open ports - i mentioned iostat lntp but it is ss -lntp
+What is the difference between 
 
 
+AI Interview
+----------------
+Could you please explain how you colabrate with DB team to configure persistent storage to kubernetes cluster and its high availability 
+Write a python code to 
+Write a bash script to monitor kubernetes pods cpu and memory and if that execeeds threshold value it must trigger an alert
+Consider on kubenrtes cluster pods are continuesly evicting and node goes degraded, how you will troubleshoot
+How you will monitor your pod and node resource usage using your script
+Consider an application need an frequnet deployments to update the changes, how do you handle that
+How do you create an ingress and routes for your openshift cluster app, which allows only required Ip to domains 
 
 
-
+------------------------Fidelis-Second(morae claient- dubhai) ------------------------------
+============================================================================================
+Introduce yourself
+Where all you have deployed Openshift cluster i.e Public cloud , private cloud, baremetal, which method you have used to deploy
+Could you please explain how you have install/deployed openshift, what are the pre checks, how you do and what are post check
+Could you please explain how you upgrade cluster and what are pre-checks
+What if while upgrading upgrading stuck for more than 1.5 hours, what you will do and how you will troubleshoot
+What if node is in notready/disabled.. stat, what you will do and how you will troubleshoot
+Have you created a openshift on private cloud ?
+What kind of physical server it is ? whether P9, P10
+Have you maintained any production application on top of it or only provision part you have worked?
 
 
 
