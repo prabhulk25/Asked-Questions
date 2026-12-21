@@ -1,0 +1,283 @@
+FROM <BIG_BUILD_IMAGE> AS builder
+WORKDIR /app
+COPY <LOCKFILE> .
+RUN <INSTALL_DEPS>
+COPY . .
+RUN <BUILD_APP>
+
+FROM <SMALL_RUN_IMAGE>
+COPY --from=builder <FINISHED_STUFF> .
+USER <NON_ROOT>
+ENTRYPOINT ["<HOW_TO_START_IT>"]
+
+
+
+The 3-Bucket Shortcut
+
+Instead of 10 languages, group everything into just 3 buckets based on what comes out of the build:
+
+• Bucket 1 — Single binary (Go, Rust, C/C++). The build spits out one standalone executable file. Your final image doesn't even need the language installed—just copy that one file into a tiny OS image and run ["/app"].
+
+• Bucket 2 — Bytecode bundle (.NET, Java). The build spits out a packaged file (.jar or .dll). Your final image needs only the lightweight runtime (JRE or ASP.NET runtime), not the compiler, and runs ["java", "-jar", ...] or ["dotnet", ...].
+
+• Bucket 3 — Script + folder of libraries (Node, Python, PHP, Ruby). There is no standalone binary. Your final image needs the language interpreter plus the installed dependency folder (node_modules, .venv, vendor, or bundle) and your code.
+
+
+-----Different ways to checkout to source code repo-----------------------
+
+stage('Checkout Repos') {
+    steps {
+        dir('backend') {
+            git branch: 'main', credentialsId: 'github-creds', url: 'https://github.com'
+        }
+        dir('infra') {
+            git branch: 'main', credentialsId: 'github-creds', url: 'https://github.com'
+        }
+    }
+}
+
+
+stage('Checkout') {
+    steps {
+        git branch: 'main',
+            credentialsId: 'github-creds',
+            url: 'https://github.com'
+    }
+}
+
+
+stage('Checkout') {
+    steps {
+        checkout scm
+    }
+}
+
+
+
+Method							Needs Docker daemon?				Best environment		Multi-arch (amd64 + arm64)
+sh 'docker build' / buildx		Yes (local or remote BuildKit)		Dedicated VM / EC2 Jenkins agents	Yes (with buildx)
+docker.build() plugin			Yes	Simple Groovy pipelines on VM agents	Limited
+
+
+
+Difference Between Terraform and Ansible
+
+Feature								Terraform														Ansible
+Primary job						Infrastructure provisioning (day-0 creation)					Configuration management and app deployment (day-1/day-2)
+Language					HCL (declarative configuration blocks)								YAML playbooks (ordered tasks using idempotent modules)
+State tracking				Tracks managed resources in a state file (terraform.tfstate)		No state file; inspects target hosts live on each run
+How it talks to targets		Calls cloud and SaaS provider APIs (AWS, Azure, GCP, etc.)			Connects over SSH (Linux) or WinRM (Windows), plus API modules
+Infrastructure model		Favors immutable updates (replaces changed resources)				Favors mutable updates (patches and reconfigures existing hosts)
+Ordering					Builds a dependency graph and runs independent steps in parallel	Runs tasks sequentially top to bottom in each play
+Drift detection & destroy	Built-in terraform plan and terraform destroy						Requires re-running playbooks (often with --check) and explicit removal tasks
+
+
+
+Have you worked on ansible?
+				Invenstory   	: Defines the host machines (IPs, hostnames, groups, and host/group variables) where Ansible connects and configures software.
+				Addhock command :  Executes a single quick task directly from the CLI without writing a YAML file (great for checks, restarts, or copying one file) - 
+								  Ex: 	ansible web -i inventory.ini -m ansible.builtin.ping
+
+				Modules         : Ready-made, reusable units of work (like ansible.builtin.apt, ansible.builtin.copy, or ansible.builtin.service) that check the target first and change it only if needed (idempotent).
+				Playbooks       : YAML files that map host groups to an ordered list of tasks (calling modules) and handlers so you can repeat the full setup consistently.
+				Roles           : A standard folder layout (tasks/, handlers/, templates/, files/, vars/, defaults/) that packages related playbook logic so multiple playbooks and teams can reuse it—just like Terraform modules.
+				vault(ansible-valut)  : Encrypts sensitive data—such as passwords, API keys, or entire variable files—so you can safely commit them to Git and decrypt them at runtime with --ask-vault-pass or --vault-password-file.
+
+
+
+1. Compute & Containers
+
+
+Service								What it does																	When teams pick it
+EC2	Virtual machines 				where you control the OS and installed software								Legacy apps, custom runtimes, self-managed tools
+Auto Scaling Group (ASG)			Automatically adds or removes EC2 instances based on load or schedule		Keeping EC2 apps resilient across Availability Zones
+ECR									Private Docker/OCI container image registry with vulnerability scanning	Storing images built in Jenkins, GitHub Actions, or CodeBuild
+ECS (with Fargate or EC2)			AWS-native container orchestrator; Fargate runs containers without managing servers	Simpler alternative to Kubernetes for microservices
+EKS									Managed Kubernetes control plane	Teams already standardized on Kubernetes and Helm
+Lambda								Serverless functions billed per invocation and execution duration	Webhooks, cron jobs, event handlers, lightweight APIs
+
+1. Compute & ContainersExport to Sheets
+
+2. Storage & Content Delivery
+
+• S3 (Simple Storage Service). Durable object storage for uploads, backups, logs, static websites, and Terraform remote state files.
+• EBS (Elastic Block Store). Virtual hard drives attached to a single EC2 instance (such as gp3 SSD volumes) for OS disks and databases.
+• EFS (Elastic File System). Managed NFS shared file system that multiple EC2 instances, ECS tasks, or EKS pods can mount at the same time across Availability Zones.
+• CloudFront. Global Content Delivery Network (CDN) that caches static files and proxies APIs at edge locations (including Indian edge locations such as Bengaluru, Mumbai, Hyderabad, and Chennai) to lower latency.
+
+3. Databases & Caching
+
+• RDS & Aurora. Managed relational databases (PostgreSQL, MySQL, MariaDB, SQL Server, Oracle) handling automated backups, patching, and Multi-AZ failover; Aurora is AWS's cloud-native PostgreSQL/MySQL-compatible engine built for higher throughput and fast storage scaling.
+• DynamoDB. Serverless NoSQL key-value and document database with single-digit millisecond latency at scale (also commonly paired with S3 for Terraform state locking).
+• ElastiCache. Managed in-memory caching using Valkey or Redis to offload repeated database queries and store session state.
+
+4. Security, Identity & Secrets
+
+• IAM (Identity and Access Management). Controls who and what can call AWS APIs using users, groups, policies, and short-lived IAM Roles (attached to EC2, ECS/EKS pods, and CI/CD runners instead of hardcoded access keys).
+• KMS (Key Management Service). Creates and manages encryption keys used by S3, EBS, RDS, and Secrets Manager.
+• Secrets Manager & SSM Parameter Store. Store database passwords, API tokens, and app configuration outside Git; Secrets Manager adds automatic credential rotation for RDS, while SSM Parameter Store offers a low-cost tier for standard config values.
+• ACM (AWS Certificate Manager). Issues and auto-renews free public TLS/SSL certificates attached to ALBs, NLBs, and CloudFront.
+• AWS WAF. Web application firewall placed in front of CloudFront or an ALB to block SQL injection, XSS, bad bots, and request floods.
+
+5. Messaging, Integration & Edge DNS
+
+• Route 53. Managed DNS service, domain registration, and health-check routing.
+• SQS (Simple Queue Service). Managed message queue that decouples producers and background workers so traffic spikes do not drop jobs.
+• SNS (Simple Notification Service). Pub/sub topic service that fans one event out to multiple SQS queues, Lambda functions, or email/SMS endpoints.
+• EventBridge. Event bus that routes AWS service events, SaaS webhooks, and scheduled rules to targets without custom polling code.
+
+6. CI/CD, Infrastructure & Monitoring
+
+• CloudFormation & CDK. Native AWS Infrastructure as Code (many teams use Terraform instead, especially across multiple clouds).
+• CodePipeline, CodeBuild & CodeDeploy. AWS-managed CI/CD services (often paired with or replaced by Jenkins or GitHub Actions).
+• CloudWatch. Central service for application/infrastructure logs, metrics, dashboards, and threshold alarms.
+• CloudTrail. Audit log recording every API call made in your AWS account (who changed what, from which IP, and when).
+
+
+AWS
+
+Amazon Web Services
+- EC2 – Compute
+- VPC – Networking
+- IAM – Permissions
+- ELB – Load balancing
+- EBS – Persistent storage
+- Route 53 – DNS
+
+
+Microsoft Azure
+
+Microsoft cloud
+- Azure Virtual Machines – Compute
+- Virtual Network – Networking
+- Managed Identity – Permissions
+- Azure Load Balancer – Load balancing
+- Azure Managed Disks – Storage
+- Azure DNS – DNS
+
+
+GCP
+
+Google Cloud Platform
+- Compute Engine – Compute
+- VPC – Networking
+- IAM – Permissions
+- Cloud Load Balancing – Load balancing
+- Persistent Disk – Storage
+- Cloud DNS – DNS
+
+
+
+IBM Cloud
+
+IBM public cloud
+- VPC Virtual Server Instances – Compute
+- VPC – Networking
+- IAM – Permissions
+- Load Balancer – Load balancing
+- Block Storage – Storage
+- DNS services – DNS
+
+
+Comparison table
+Area	AWS	Azure	GCP
+Compute	EC2	Virtual Machines	Compute Engine
+Network	VPC	VNet	VPC
+IAM	IAM Roles	Managed Identity	Service Accounts
+Load balancer	ELB	Azure LB	Cloud LB
+Storage	EBS	Managed Disks	Persistent Disk
+DNS	Route 53	Azure DNS	Cloud DNS
+
+
+Q1. What is the difference between IPI and UPI?
+
+IPI means the OpenShift installer provisions the infrastructure using cloud APIs. UPI means the infrastructure team provisions the infrastructure, and OpenShift is installed on top of it.
+
+Q2. What happens if the bootstrap node fails?
+
+The installation may fail because the bootstrap node is responsible for initializing the initial control plane. I would check bootstrap logs, machine status, networking, DNS, security groups and connectivity to the control plane.
+
+Q3. Why do we need three master nodes?
+
+To maintain etcd quorum and high availability. With three voting members, two must be available to maintain quorum.
+
+Q4. What is the difference between OpenShift on AWS and ROSA?
+
+OpenShift on AWS can be self-managed, where our team handles cluster installation, upgrades and administration. ROSA is a managed service jointly supported by AWS and Red Hat, with Red Hat SREs managing significant infrastructure and cluster operations.
+
+Q5. Can we install OpenShift in an existing AWS VPC?
+
+Yes. OpenShift supports installation into an existing VPC, subject to the required networking, permissions and infrastructure prerequisites.
+
+Q6. What happens if installation fails halfway?
+
+I would investigate:
+openshift-install wait-for bootstrap-complete \
+  --dir=.
+
+openshift-install wait-for install-complete \
+  --dir=.
+
+
+For diagnostics:
+openshift-install gather bootstrap \
+  --dir=.
+
+
+I would also check:
+- Bootstrap and master node logs.
+- EC2 instance status.
+- Load balancer health checks.
+- DNS resolution.
+- IAM permissions.
+- Security group rules.
+- Network connectivity.
+
+
+                 AWS
+                  |
+             Create VPC
+                  |
+          Configure Subnets
+                  |
+         Configure IAM / DNS
+                  |
+         Download OCP Installer
+                  |
+         Create install-config.yaml
+                  |
+          openshift-install
+                  |
+            Bootstrap Node
+                  |
+            Control Plane
+                  |
+             Worker Nodes
+                  |
+           Cluster Operators
+                  |
+           Cluster Available
+                  |
+             Deploy Apps
+
+-------------------------------------------------------------
+
+
+        OpenShift Upgrade
+                |
+        Cluster Version Operator
+                |
+       +--------+---------+
+       |                  |
+ Control Plane       Cluster Operators
+       |                  |
+       +--------+---------+
+                |
+       Machine Config Operator
+                |
+          Worker Nodes
+                |
+        Cluster Validation
+		
+		
+===> The Cluster Version Operator (CVO) orchestrates the cluster upgrade, while the Machine Config Operator (MCO) manages node operating-system updates and configuration changes.
