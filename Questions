@@ -1,4 +1,4 @@
-How to find a exit status log of last run shell script (not vm commands - history)  - $?
+\How to find a exit status log of last run shell script (not vm commands - history)  - $?
 How to copy a file from one machine to another (scp cmd)     scp -i sshkey filepath user@hostanem:path-to-store
 How to upgrade particular version of an application in /opt folder (git 1.32) - 
 If you have git.tar how will you install from that
@@ -1807,11 +1807,11 @@ How you will make use of AI in your work
 How you will use AI and make use of it over work?
 
 
----------------------Esaysofy- first-round---------------------
+---------------------Esaysofy- first-round(F2F)---------------------
 ====================================================================
 Introduce yourself and your experience
 Where is your code hosted?
-How authentication happens on aws  - AWS acess keya and secretes
+How authentication happens on aws  - AWS acess key and secretes
 How branching strategy you will use?
 Consider, as you mentioned, main branch for prod code, dev branch for development and feature branch for fix
 	- What if pr raised from feature branch and after that dev branch raise with pulling new changes, 
@@ -1840,6 +1840,24 @@ How you will achieve idempotency
 What are the Ticking tool you will use
 There is internal AWS native tool right, what cant you use that? In Jira we have Jira Board, on aws also something should be there right?
 There is a outage happpned on AWS, do you remeber, I am not sure last year or last to last year
+
+
+---------------------Esaysofy- second-round---------------------
+====================================================================
+Introduce yourself 
+In opensource how you will contribute, i mean how you will push your changes to them
+What is the ideal approach of contributing to opensource, what is the approval startegy before approval
+what is the branching strategy you will follow
+There are short lived and longed branch right, how you will manage long lived brach, what you will needed to for long lived branch - (pull/fetch)
+Have you worked on Terraform?
+Consider there are 2 developers working on same infra, what will happen and how you will avoid
+What purpose you have used Terraform
+Consider there are 500 servers, we need to mantainer and patch the application on top it, how do you do that and which tool you will use?
+Have you worked on ansible? which purpose you have used and what you have done using that?
+Have you created Kubernetes cluster?
+Consider i have 20 nodes, in that 5 are in not ready state, how you will troubleshoot and debug
+
+
 
 
 
