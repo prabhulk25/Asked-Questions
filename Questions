@@ -1,4 +1,4 @@
-\How to find a exit status log of last run shell script (not vm commands - history)  - $?
+How to find a exit status log of last run shell script (not vm commands - history)  - $?
 How to copy a file from one machine to another (scp cmd)     scp -i sshkey filepath user@hostanem:path-to-store
 How to upgrade particular version of an application in /opt folder (git 1.32) - 
 If you have git.tar how will you install from that
@@ -2164,6 +2164,70 @@ Imagine you have three applications:
 - admin.company.com
 Instead of creating a separate external load balancer for every application, you can use an Ingress Controller to route requests based on hostname or URL path.
 
+
+-------------------WIRPRO(CMAKE, C++, JENKINS, artifactory, dpackage)------------------------------
+===================================================================================================
+Introduce
+Explain how you will build C++ code
+What is debeain package? why we will use
+how you will package? write a command
+What if compile success and package fail
+What is the command to package
+What is apt? why we will use
+What is the difference between debain and apt
+How you will identify the dependencies for the package
+How you will fix the broken dependencies
+How you will check all the versions of a software/package - what is apt command to check all in once
+How you will identfy what are the dependencies that needs to be updated
+Have you built, package any c++ code or you just used?
+ 
+
+Tell me the different apt commands you have used
+What is Make/CMake
+cant we directly use Make
+What is the command to build c++ code
+How you will build java code
+Which programing language you have worked?
+Are you able to write a c++ code?
+Will you be able to write a CMAKE/Make file? atleast give it a try?
+What is control file
+WHat is archtifactory
+What is SCM tools you have used
+What is difference between SCM tool and artifactory
+WHat is artifact
+what is artifact versioning
+What is the command to push/upload the artifact
+
+What is Jenkins
+What are agents
+What are the different job types we have?
+What is the difference between declarative and scripted pipeline
+Have you created scripted pipeline
+How you will use secretes on jenkins
+How you will automate triggering pipeline?
+How will jenkins know you are checking out to source code etc on every stage - plugins
+How you will run parallel stages
+Write a shell script to build an java app
+		#!bin/bash  
+		git clone <url>
+		git checkout <branch>
+
+		$1
+
+		sh 'mvn clean package'
+
+		if 
+		echo 
+		else
+		echo
+		
+Write a cmake command?
+		cmake . .
+
+		make 
+Can we use make without cmake 
+write a command to upload the artifacts?
+		curl url creds -
 
 
 
