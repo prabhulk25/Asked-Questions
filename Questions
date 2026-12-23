@@ -2220,7 +2220,8 @@ Write a shell script to build an java app
 		echo 
 		else
 		echo
-		
+
+How you will take a input on shell script
 Write a cmake command?
 		cmake . .
 
@@ -2228,6 +2229,61 @@ Write a cmake command?
 Can we use make without cmake 
 write a command to upload the artifacts?
 		curl url creds -
+
+
+---------------------RushMysolutions------------------------------------------------------------------------------------------
+==============================================================================================================================
+
+
+How would you design a CI/CD platform that supports 1,000+ microservices with independent release cycles
+		Which lanaguage you have used to write pipeline? no we have used declarative, not scripted, we could use groovy as a scripted
+		Whats the difference between Declarative and Scripted pipeline
+		Why you have used Declarative, you should have written in python scripted pipeline
+Kubernetes cluster is healthy but deployments are stuck in Pending. How do you troubleshoot?
+Explain how you would implement automated rollback without human intervention?
+		How do you configure automated rollback, if deployment failes, you dont have to manuallly run rollback right
+		How do you kept script to handle automated rollback
+How do you handle secret management in CI/CD and Kubernetes at scale?
+A Kubernetes upgrade caused intermittent production failures. How do you RCA?
+How do you prevent CI/CD pipelines from becoming a bottleneck(failure)
+		Bottleneck - failure, how do you avoid CICD go down
+Explain how you would use AI in the DevOps lifecycle?
+		You have not written scripetd pipeline then why you need AI to write code?
+Deployment using Helm chat vs deployments script?
+		Have you built and use helm?
+		Try to start using helm, nowdays everywhere packaged apps only, nobody manually create manidfest and deploy app
+How do you differentiate between infrastructure and application issues during outages
+Explain the role of etcd and what happens when it becomes slow
+How would you design observability for a multi-cloud Kubernetes platform?
+		Why cant you use Mutli-AZ deployment over Autoscaling?
+		Diff bw Autoscaling and Multi-AZ 
+What’s your approach to solving unknown, high-impact production issues, CI CD pipline lifeccle, Auto tiggeing from git to Jenkins, Master slave communication in k8s.
+has context menu
+Compose
+
+Explain how you will design or handle multicloud deployment
+	will you creaye multiple CICD pipeline?
+	How do you manage multiple tentatnts
+	Consider you have Saas based app and you need to deploy for multiple cusomers who are using different cloud and there must be having some customization for each customer
+	Same image CICD pipeline works for different customers? or will you create a multiple customers
+Which serverless service you have used and what is the use case?
+	have you not used Lambda, STS, Fargate etc?
+	It is mandatory to use serverless architeture nowdays
+How do you optimize cost
+How do you implement High availability of cluster?
+Consider Kubernets pod is in crashloopbackoff, what could be the reason and how do you troubleshoot and resolve
+
+-----------------------------
+Suggestions
+-----------------------------
+Learn and try to use and build CICD pipelines using scripted language i,e python,groovy declarative is older and might not be useful in future
+Must and should use also well aware about serverless functions, dont say you have not used/worked, I am giving an usecase, you should answer
+Try to understand different use cases for different customers point of view, understand Multi tenant approach 
+You must welll aware about building an architetcture using AI
+Try to start using helm, nowdays everywhere packaged apps only, nobody manually create manidfest and deploy app
+
+
+
 
 
 
